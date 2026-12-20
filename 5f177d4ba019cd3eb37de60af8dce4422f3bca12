@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "N26152403",
+ "email": "xbc920428@gmail.com",
+ "head": "5f177d4ba019cd3eb37de60af8dce4422f3bca12",
+ "base": "c3066f000c3b1b4fc708801b33800b22b9adcee1",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "c61947b9fb3d29971b4050a8ac53f7250af76313f9fc9652d475709930fad509",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+   "line": 99,
+   "exercise": "3.6",
+   "quote": "  val stored = MuxCase(",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "The stored signal selects the value of mtime before applying the timer tick in the current clock cycle. A write to MtimeLo or MtimeHi replaces the corresponding 32 bits while preserving the other half. Without a write, it keeps the current mtime value. The next-state logic of mtime reads stored and adds tick.asUInt before updating the register at the next clock edge."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 337,
+   "exercise": "3.5",
+   "quote": "    when(writes_to(low)) {",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The writes_to(low) condition is checked first to give an explicit CSR write priority over the automatic counter increment. It replaces the lower 32 bits with wdata while preserving the upper 32 bits of register. If the increment condition were checked first, an enabled counter could ignore a software write when counts is true, producing an incorrect counter value."
+  }
+ ],
+ "answered_at": "2026-12-21T02:02:24+0800"
+}
