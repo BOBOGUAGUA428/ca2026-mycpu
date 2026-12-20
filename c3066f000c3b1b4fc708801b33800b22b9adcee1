@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152403",
+ "email": "xbc920428@gmail.com",
+ "head": "c3066f000c3b1b4fc708801b33800b22b9adcee1",
+ "base": "4c14a491f41768704bdf2c6be1be5bac8e5863d0",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "0b734f9e070b60de6d926b3c21c32cf81eb787a8e4379d21a18b54faee46b392",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 183,
+   "exercise": "2.3",
+   "quote": "        commit_phase := false.B",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For unsigned division of 20 by 6 with DIV_LATENCY set to 66, commit_phase becomes false after each commit cycle so that the next cycle computes a new trial_fits and trial_difference. The expected quotient is 3 and the remainder is 2. If commit_phase stays true, the divider repeatedly uses stale trial values and finishes too early. DivSpec would fail because the quotient becomes zero and the response arrives before the expected 66 cycles."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 42,
+   "exercise": "2.2",
+   "quote": "  val b_signed = io.op === MulOp.Mulh",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The b_signed signal is true only for MULH because both operands must be interpreted as signed integers. MULHSU treats io.a as signed and io.b as unsigned. If b_signed were also true for MULHSU, an operand with its highest bit set would be incorrectly sign extended, producing an incorrect upper half of the product. For example, multiplying 2 by 0xFFFFFFFF should return 0x00000001 instead of 0xFFFFFFFF for MULHSU."
+  }
+ ],
+ "answered_at": "2026-12-21T01:05:39+0800"
+}
