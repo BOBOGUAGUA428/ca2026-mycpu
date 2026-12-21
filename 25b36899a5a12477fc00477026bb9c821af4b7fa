@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "N26152403",
+ "email": "xbc920428@gmail.com",
+ "head": "25b36899a5a12477fc00477026bb9c821af4b7fa",
+ "base": "5f177d4ba019cd3eb37de60af8dce4422f3bca12",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "e67891ed9e3b957417a77555a735983ecf52ef495bfdbe0ac623e725c8233c16",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+   "line": 476,
+   "exercise": "4.4",
+   "quote": "  serializing   := sys.csr || sys.mret || sys.wfi || fencei",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "The logical OR operator is used because any one of these four instructions requires serialization. If AND were used instead, serializing would remain false because an instruction cannot be a CSR operation, MRET, WFI and FENCE.I simultaneously. This would prevent serial_wait and behind_serial from enforcing the required instruction order, potentially causing incorrect CSR access or execution with outdated processor state.\n.\u001b[C"
+  },
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+   "line": 95,
+   "exercise": "4.8",
+   "quote": "    dropping := dropping - 1.U",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "Suppose dropping is 1, resp.valid is true and flush is false after a branch redirect. This line decreases dropping to 0 because the last outdated instruction response has arrived. If the decrement is removed, dropping remains nonzero and keep stays false, causing valid instructions from the new path to be discarded. LatencySpec would fail because the processor cannot make progress after a redirect with outstanding fetch requests."
+  }
+ ],
+ "answered_at": "2026-12-21T12:21:20+0800"
+}
