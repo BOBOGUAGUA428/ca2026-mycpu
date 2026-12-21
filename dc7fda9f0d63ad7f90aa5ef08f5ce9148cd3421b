@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "N26152403",
+ "email": "xbc920428@gmail.com",
+ "head": "dc7fda9f0d63ad7f90aa5ef08f5ce9148cd3421b",
+ "base": "25b36899a5a12477fc00477026bb9c821af4b7fa",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "37fb42cb8fdd44888366d8d68743e7ecdebc23072f1afb02e4cd786483d36a15",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+   "line": 113,
+   "exercise": "5.1",
+   "quote": "  io.axi.ar.valid := live && (start_read || ar_wait)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line determines whether the master presents a valid read address on the AXI bus. The signal io.axi.ar.valid becomes high in the cycle when start_read is asserted and remains high while ar_wait is true until the slave accepts the address. The ar_wait register reads io.axi.ar.valid together with io.axi.ar.ready to determine whether the request must remain valid in the next cycle. The live signal prevents requests during reset."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 209,
+   "exercise": "5.7",
+   "quote": "    pixel_lane := h(4, 2)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When tick is true and h equals 4, pixel_lane becomes 1 at the next clock edge, selecting the second four-bit pixel from pixel_word. Each framebuffer pixel is displayed across four horizontal positions. If h(5, 3) were used instead, pixel_lane would incorrectly remain 0 at h equals 4. The check-vga test would fail because incorrect pixel selection would produce frames that differ from the golden frames."
+  }
+ ],
+ "answered_at": "2026-12-21T14:42:45+0800"
+}
