@@ -46,3 +46,5 @@ quiz-nn    user     T1
 quiz-enc   user     T1
 t3irqlab     privileged T3
 t3counterlab privileged T3
+t4hazardlab user T4
+t4seriallab privileged T4
